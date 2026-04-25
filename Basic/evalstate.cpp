@@ -39,3 +39,8 @@ bool EvalState::isDefined(std::string var) {
 void EvalState::Clear() {
     symbolTable.clear();
 }
+void EvalState::Undefine(std::string var) {
+    auto it = symbolTable.find(var);
+    if (it != symbolTable.end()) symbolTable.erase(it);
+}
+

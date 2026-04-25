@@ -29,6 +29,12 @@ class EvalState {
 public:
 
 /*
+ * Optional special control flags used by interpreter
+ */
+    static constexpr const char* NEXT_FLAG = "@NEXT";
+    static constexpr const char* END_FLAG = "@END";
+
+/*
  * Constructor: EvalState
  * Usage: EvalState state;
  * -----------------------
@@ -74,6 +80,8 @@ public:
     bool isDefined(std::string var);
 
     void Clear();
+
+    void Undefine(std::string var);
 
 private:
 

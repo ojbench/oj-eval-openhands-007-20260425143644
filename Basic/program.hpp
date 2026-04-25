@@ -9,11 +9,8 @@
 #define _program_h
 
 #include <string>
-#include <vector>
-#include <set>
-#include <unordered_map>
-#include "statement.hpp"
-
+#include <map>
+#include <unordered_set>
 
 class Statement;
 
@@ -144,9 +141,9 @@ public:
     //todo
 
 private:
+    std::map<int, std::string> src;
+    std::map<int, Statement*> stmts;
 
-    // Fill this in with whatever types and instance variables you need
-    //todo
 };
 
 #endif

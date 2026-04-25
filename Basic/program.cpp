@@ -9,53 +9,81 @@
  */
 
 #include "program.hpp"
-
+#include "statement.hpp"
+#include "Utils/error.hpp"
 
 
 Program::Program() = default;
 
-Program::~Program() = default;
+Program::~Program() {
+    for (auto &p : stmts) delete p.second;
+}
 
 void Program::clear() {
-    // Replace this stub with your own code
-    //todo
+    for (auto &p : stmts) delete p.second;
+    stmts.clear();
+    src.clear();
 }
 
 void Program::addSourceLine(int lineNumber, const std::string &line) {
-    // Replace this stub with your own code
-    //todo
+    // replace or insert source line
+    auto it = src.find(lineNumber);
+    if (it != src.end()) {
+        it->second = line;
+        // replacing invalidates any parsed statement
+        auto sit = stmts.find(lineNumber);
+        if (sit != stmts.end()) {
+            delete sit->second;
+            stmts.erase(sit);
+        }
+    } else {
+        src.emplace(lineNumber, line);
+    }
 }
 
 void Program::removeSourceLine(int lineNumber) {
-    // Replace this stub with your own code
-    //todo
+    auto it = src.find(lineNumber);
+    if (it != src.end()) src.erase(it);
+    auto sit = stmts.find(lineNumber);
+    if (sit != stmts.end()) {
+        delete sit->second;
+        stmts.erase(sit);
+    }
 }
 
 std::string Program::getSourceLine(int lineNumber) {
-    // Replace this stub with your own code
-    //todo
+    auto it = src.find(lineNumber);
+    if (it == src.end()) return "";
+    return it->second;
 }
 
 void Program::setParsedStatement(int lineNumber, Statement *stmt) {
-    // Replace this stub with your own code
-    //todo
+    auto it = src.find(lineNumber);
+    if (it == src.end()) error("LINE NUMBER ERROR");
+    auto sit = stmts.find(lineNumber);
+    if (sit != stmts.end()) {
+        delete sit->second;
+        sit->second = stmt;
+    } else {
+        stmts.emplace(lineNumber, stmt);
+    }
 }
 
-//void Program::removeSourceLine(int lineNumber) {
-
 Statement *Program::getParsedStatement(int lineNumber) {
-   // Replace this stub with your own code
-   //todo
+    auto it = stmts.find(lineNumber);
+    if (it == stmts.end()) return nullptr;
+    return it->second;
 }
 
 int Program::getFirstLineNumber() {
-    // Replace this stub with your own code
-    //todo
+    if (src.empty()) return -1;
+    return src.begin()->first;
 }
 
 int Program::getNextLineNumber(int lineNumber) {
-    // Replace this stub with your own code
-    //todo
+    auto it = src.upper_bound(lineNumber);
+    if (it == src.end()) return -1;
+    return it->first;
 }
 
 //more func to add
